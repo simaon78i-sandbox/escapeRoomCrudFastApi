@@ -4,3 +4,6 @@
 
 * *FastApi*
 * *Python*
+* *MYSQL*
+* *DOCKER*
+* *UI SWAGGER*
