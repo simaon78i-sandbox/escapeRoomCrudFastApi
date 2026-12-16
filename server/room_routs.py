@@ -1,6 +1,6 @@
-from server import *
+from main import *
 from fastapi import status,HTTPException,Path
-import data_handling
+from data import data_handling
 from models import Room,Team,Puzzle
 
 

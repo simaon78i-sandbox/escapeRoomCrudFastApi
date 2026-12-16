@@ -1,6 +1,6 @@
-from server import *
+from main import *
 from fastapi import status,HTTPException,Path
-import data_handling
+from data import data_handling
 from models import Booking
 
 @app.post('/bookings',status_code=status.HTTP_201_CREATED)
