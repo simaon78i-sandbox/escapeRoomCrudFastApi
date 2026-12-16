@@ -1,5 +1,4 @@
 from enum import Enum
-from pydantic._internal._validators import min_length_validator
 from  pydantic import BaseModel,Field
 
 
@@ -14,4 +13,7 @@ class Team(BaseModel):
     players_count : int = Field(gt=0)
     
 class Puzzle(BaseModel):
-    ...
+    question:str = Field(min_length=1,pattern=r"/S")
+    answer:str = Field(min_length=1,pattern=r"/S")
+    puzzle_type:str = Enum('text','number')
+    hint:str = Field(min_length=1,pattern=r"/S") 

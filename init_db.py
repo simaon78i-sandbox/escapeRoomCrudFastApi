@@ -77,7 +77,7 @@ def create_bookings(cursor:MySQLCursorAbstract):
         room_id int,
         team_id int,
         start_time timestamp not null,
-        status enum('OPEN','IN_PROGRESS','CANCELLED','COMPLETED') default 'OPEN',
+        status enum('OPEN','CANCELLED','COMPLETED') default 'OPEN',
         foreign key (team_id) references teams(id),
         foreign key (room_id) references rooms(id)
         );"""
