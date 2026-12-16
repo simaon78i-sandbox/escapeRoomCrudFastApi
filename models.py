@@ -15,5 +15,5 @@ class Team(BaseModel):
 class Puzzle(BaseModel):
     question:str = Field(min_length=1,pattern=r"/S")
     answer:str = Field(min_length=1,pattern=r"/S")
-    puzzle_type:str = Enum('text','number')
+    puzzle_type:str = 'text' or 'number'
     hint:str = Field(min_length=1,pattern=r"/S") 

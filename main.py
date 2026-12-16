@@ -1,4 +1,4 @@
-from fastapi import FastAPI,status,HTTPException,Path
+from fastapi import FastAPI,status,HTTPException,Path,Request
 import init_db
 import data_handling
 from models import Room,Team,Puzzle
@@ -7,7 +7,10 @@ init_db.create_tabels()
 
 app = FastAPI(title="Escape Room Crud System")
 
-
+# @app.middleware('http')
+# def middlware_logg(request:Request, call_next):
+#     ...
+    
 @app.get('/rooms',status_code=status.HTTP_200_OK)
 def get_all_rooms():
     try:

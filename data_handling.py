@@ -27,11 +27,12 @@ def insert(value:Room|Team|Puzzle,table_name:str,room_id :int | None = None):
         keys_tpl = ("room_id",)+keys_tpl
         length+=1
         values_tpl = (room_id,)+values_tpl
-    sql_quary = f""" insert into {table_name} {str()} values """
+    sql_quary = f" insert into {table_name} {'('+','.join(keys_tpl)+')'} values "
     sql_quary+='('
     for _ in range(length):
         sql_quary+= "%s,"
-    sql_quary[-1] = ')'
+    sql_quary = sql_quary[:len(sql_quary)-1]
+    sql_quary += ')'
     sql_quary+=';'
     connection,cursor = get_connection_and_cursor()
     try:
@@ -50,12 +51,11 @@ def get_value_by_id(val_id:int,table_name:str):
         cursor.close()
         
 def update(val_id:int,updated_val:Room|Team,table_name:str):
-    res = get_value_by_id(val_id)
+    res = get_value_by_id(val_id,table_name)
     if not res:
         return res
-    sql_quary  = f"update {table_name} set "+"=%s,".join(updated_val.model_dump().keys())
-    sql_quary = sql_quary[:len(sql_quary)-1]
-    sql_quary+='where id = %s;'
+    sql_quary  = f"update {table_name} set "+"=%s,".join(updated_val.model_dump().keys())+'=%s'
+    sql_quary+=' where id = %s;'
     connection, cursor = get_connection_and_cursor()
     values_tpl = tuple(updated_val.model_dump().values())
     values_tpl += (val_id,)
@@ -63,11 +63,12 @@ def update(val_id:int,updated_val:Room|Team,table_name:str):
         connection,cursor = get_connection_and_cursor()
         cursor.execute(sql_quary,values_tpl)
         connection.commit()
+        return True
     finally:
         cursor.close()
         
 def delete(val_id: int,table_name:str):
-    sql_quary = f"delete from {table_name} where id=%s returning id;"
+    sql_quary = f"delete from {table_name} where id=%s;"
     res = get_value_by_id(val_id,table_name)
     if not res:
         return -1
@@ -79,6 +80,7 @@ def delete(val_id: int,table_name:str):
             if res:
                 return True in [dicti['status'] == 'OPEN' for dicti in res]
         connection.commit()
+        return True
     finally:
         cursor.close()
             
