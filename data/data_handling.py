@@ -1,5 +1,5 @@
 from mysql.connector import connect
-from models import Room,Team,Puzzle,Booking
+from models.models import Room,Team,Puzzle,Booking
 import datetime
 
 def get_connection_and_cursor():

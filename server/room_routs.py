@@ -1,32 +1,31 @@
-from main import *
-from fastapi import status,HTTPException,Path
+from fastapi import status,HTTPException,Path,APIRouter
 from data import data_handling
-from models import Room,Team,Puzzle
+from models.models import Room,Team,Puzzle
 
-
+router = APIRouter()
  
-@app.get('/rooms',status_code=status.HTTP_200_OK)
+@router.get('/rooms',status_code=status.HTTP_200_OK)
 def get_all_rooms():
     try:
         return data_handling.get_all("rooms")
     except Exception as e:
         raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,detail=f"Internal Server Error:{e}")
 
-@app.get('/teams',status_code=status.HTTP_200_OK)
+@router.get('/teams',status_code=status.HTTP_200_OK)
 def get_all_teams():
     try:
         return data_handling.get_all("teams")
     except Exception as e:
         raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,detail=f"Internal Server Error:{e}")
 
-@app.get('/rooms/{room_id}/puzzles')
+@router.get('/rooms/{room_id}/puzzles')
 def get_all_puzzles():
     try:
         return data_handling.get_all("puzzles")
     except Exception as e:
         raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,detail=f"Internal Server Error:{e}")    
 
-@app.get('/rooms/{room_id}',status_code=status.HTTP_200_OK)
+@router.get('/rooms/{room_id}',status_code=status.HTTP_200_OK)
 def get_room_by_id(room_id:int = Path(gt=0)):
     try:
         res = data_handling.get_value_by_id(room_id,'rooms')
@@ -36,7 +35,7 @@ def get_room_by_id(room_id:int = Path(gt=0)):
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail="room not found.")
     return res
 
-@app.get('/teams/{team_id}',status_code=status.HTTP_200_OK)
+@router.get('/teams/{team_id}',status_code=status.HTTP_200_OK)
 def get_room_by_id(team_id:int = Path(gt=0)):
     try:
         res = data_handling.get_value_by_id(team_id,'teams')
@@ -46,21 +45,21 @@ def get_room_by_id(team_id:int = Path(gt=0)):
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail="team not found.")
     return res
 
-@app.post('/rooms',status_code=status.HTTP_201_CREATED)
+@router.post('/rooms',status_code=status.HTTP_201_CREATED)
 def insert_new_room(room:Room):
     try:
         data_handling.insert(room,'rooms')
     except Exception as e:
         raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,detail=f"Internal Server Error:{e}")
 
-@app.post('/teams')
+@router.post('/teams')
 def insert_new_team(team:Team):
     try:
         data_handling.insert(team,'teams')
     except Exception as e:
         raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,detail=f"Internal Server Error:{e}")
     
-@app.post('/rooms/{room_id}/puzzles')
+@router.post('/rooms/{room_id}/puzzles')
 def insert_new_puzzle(puzzle:Puzzle,room_id:int = Path(gt=0)):
     try:
         res = data_handling.get_value_by_id(room_id,'rooms')
@@ -70,7 +69,7 @@ def insert_new_puzzle(puzzle:Puzzle,room_id:int = Path(gt=0)):
     except Exception as e:
         raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,detail=f"Internal Server Error:{e}")
     
-@app.put('/rooms/{room_id}',status_code=status.HTTP_200_OK)
+@router.put('/rooms/{room_id}',status_code=status.HTTP_200_OK)
 def update_room(room_id:int,updated_room :Room):
     try:
         res = data_handling.update(room_id,updated_room,'rooms')
@@ -80,7 +79,7 @@ def update_room(room_id:int,updated_room :Room):
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail="room not found.")
 
     
-@app.put('/rooms/{team_id}',status_code=status.HTTP_200_OK)
+@router.put('/rooms/{team_id}',status_code=status.HTTP_200_OK)
 def update_team(team_id:int,updated_team :Team):
     try:
         res = data_handling.update(team_id,updated_team,'teams')
@@ -90,7 +89,7 @@ def update_team(team_id:int,updated_team :Team):
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail="team not found.")
 
     
-@app.put('/rooms/{puzzle_id}',status_code=status.HTTP_200_OK)
+@router.put('/rooms/{puzzle_id}',status_code=status.HTTP_200_OK)
 def update_room(puzzle_id:int,updated_puzzle :Puzzle):
     try:
         res = data_handling.update(puzzle_id,updated_puzzle,'puzzles')
@@ -99,7 +98,7 @@ def update_room(puzzle_id:int,updated_puzzle :Puzzle):
     if not res:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail="puzzle not found.")
      
-@app.delete('/rooms/{room_id}',status_code=status.HTTP_200_OK)
+@router.delete('/rooms/{room_id}',status_code=status.HTTP_200_OK)
 def delete_room(room_id:int = Path(gt=0)):
     try:
         res = data_handling.delete(room_id,'rooms')
@@ -110,7 +109,7 @@ def delete_room(room_id:int = Path(gt=0)):
     elif res == -1:
         raise HTTPException(status_code = status.HTTP_404_NOT_FOUND,detail = "room not found")
 
-@app.delete('/teams/{team_id}')   
+@router.delete('/teams/{team_id}')   
 def delete_teams(team_id:int=Path(gt=0)):
     try:
         res = data_handling.delete(team_id,'teams')
@@ -119,7 +118,7 @@ def delete_teams(team_id:int=Path(gt=0)):
     if res == -1:
         raise HTTPException(status_code = status.HTTP_404_NOT_FOUND,detail = "team not found")
     
-@app.delete('/puzzles/{puzzle_id}')   
+@router.delete('/puzzles/{puzzle_id}')   
 def delete_teams(puzzle_id:int=Path(gt=0)):
     try:
         res = data_handling.delete(puzzle_id,'puzzles')
@@ -128,7 +127,7 @@ def delete_teams(puzzle_id:int=Path(gt=0)):
     if res == -1:
         raise HTTPException(status_code = status.HTTP_404_NOT_FOUND,detail = "puzzles not found")
     
-@app.patch('/rooms/{room_id}/active')
+@router.patch('/rooms/{room_id}/active')
 def patch_room_activation(room_id:int):
     try:
         data_handling.patch(room_id,'rooms','active')

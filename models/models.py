@@ -1,5 +1,5 @@
 from  pydantic import BaseModel,Field
-import datetime
+from datetime import datetime
 
 class Room(BaseModel):
     name : str = Field(min_length=1,pattern=r"\S")
