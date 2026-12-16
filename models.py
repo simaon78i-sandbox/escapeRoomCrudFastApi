@@ -1,6 +1,5 @@
-from enum import Enum
 from  pydantic import BaseModel,Field
-
+import datetime
 
 class Room(BaseModel):
     name : str = Field(min_length=1,pattern=r"\S")
@@ -17,3 +16,11 @@ class Puzzle(BaseModel):
     answer:str = Field(min_length=1,pattern=r"/S")
     puzzle_type:str = 'text' or 'number'
     hint:str = Field(min_length=1,pattern=r"/S") 
+
+class Booking(BaseModel):
+    id : int = Field(gt=0)
+    room_id : int = Field(gt=0)
+    team_id : int = Field(gt=0)
+    start_time: datetime
+    status : str = 'OPEN' or 'CANCELLED' or 'COMPLETED'
+    

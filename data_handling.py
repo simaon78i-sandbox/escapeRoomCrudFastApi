@@ -1,5 +1,6 @@
 from mysql.connector import connect
-from models import Room,Team,Puzzle
+from models import Room,Team,Puzzle,Booking
+import datetime
 
 def get_connection_and_cursor():
     connection = connect(
@@ -19,7 +20,7 @@ def get_all(table_name:str):
     finally:
         cursor.close()
 
-def insert(value:Room|Team|Puzzle,table_name:str,room_id :int | None = None):
+def insert(value:Room|Team|Puzzle|Booking,table_name:str,room_id :int | None = None):
     keys_tpl = tuple(value.model_dump().keys())
     length = len(value.model_dump())
     values_tpl = tuple(value.model_dump().values())
@@ -101,10 +102,37 @@ def patch(val_id:int,table_name:str,val_name:str):
         cursor.execute(sql_select,(val_id,))
         res = cursor.fetchone()
         res = not res
+        if table_name == 'bookings':
+            res = 'CANCELLED'
         cursor.execute(sql_quary,(res,val_id))
         connection.commit()
     finally:
         cursor.close()
+        
+def check_time(booking:Booking):
+    current_time = datetime.datetime.now()
+    if current_time>booking.start_time:
+        return -1
+    sql_quary_start = "select start_time from bookings where room_id = %s;"
+    sql_quary_duration = "select duration_minutes from rooms where id = %s;"
+    connection , cursor = get_connection_and_cursor()
+    try:
+        cursor.execute(sql_quary_start,(booking.room_id,))
+        start_times =cursor.fetchall()
+        cursor.execute(sql_quary_duration,(booking.room_id,))
+        duration = cursor.fetchone()
+        for start in start_times:
+            delta = datetime.timedelta(abs(booking.start_time-start))
+            if delta.minutes<duration:
+                return None
+        return True
+    finally:
+        cursor.close()
+                
+        
+        
+        
+    
         
         
     
