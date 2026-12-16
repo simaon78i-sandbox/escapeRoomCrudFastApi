@@ -1,0 +1,47 @@
+[
+    {
+  "Haunted Library": [
+    {
+      "question": "What color is the secret door?",
+      "answer": "blue",
+      "puzzle_type": "TEXT",
+      "hint": "Think of the sky"
+    },
+    {
+      "question": "How many books are on the top shelf?",
+      "answer": "12",
+      "puzzle_type": "NUMBER",
+      "hint": "Count carefully"
+    }
+  ],
+  "Pirate Ship": [
+    {
+      "question": "What is the captain's parrot name?",
+      "answer": "Polly",
+      "puzzle_type": "TEXT",
+      "hint": "A classic pirate bird name"
+    },
+    {
+      "question": "How many cannons are on the deck?",
+      "answer": "8",
+      "puzzle_type": "NUMBER",
+      "hint": "Even number between 6 and 10"
+    }
+  ],
+  "Space Station": [
+    {
+      "question": "What is the emergency code word?",
+      "answer": "nebula",
+      "puzzle_type": "TEXT",
+      "hint": "A cloud in space"
+    },
+    {
+      "question": "What is the oxygen tank pressure?",
+      "answer": "42",
+      "puzzle_type": "NUMBER",
+      "hint": "The answer to life, the universe, and everything"
+    }
+  ]
+}
+
+]

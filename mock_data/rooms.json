@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Haunted Library",
+    "difficulty": "EASY",
+    "duration_minutes": 60,
+    "max_players": 4
+  },
+  {
+    "name": "Pirate Ship",
+    "difficulty": "MEDIUM",
+    "duration_minutes": 75,
+    "max_players": 5
+  },
+  {
+    "name": "Space Station",
+    "difficulty": "HARD",
+    "duration_minutes": 90,
+    "max_players": 6
+  }
+]

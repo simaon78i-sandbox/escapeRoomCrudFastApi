@@ -1,0 +1,18 @@
+[
+  {
+    "name": "Code Breakers",
+    "players_count": 3
+  },
+  {
+    "name": "Key Masters",
+    "players_count": 4
+  },
+  {
+    "name": "Puzzle Pros",
+    "players_count": 2
+  },
+  {
+    "name": "Too Many Players",
+    "players_count": 10
+  }
+]

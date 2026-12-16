@@ -1,0 +1,20 @@
+[
+    {
+  "answer_examples": [
+    { "answer": "blue" },
+    { "answer": "BLUE" },
+    { "answer": "red" },
+    { "answer": "12" },
+    { "answer": "012" }
+  ],
+  "finish_examples": [
+    { "time_used": 45 },
+    { "time_used": -1 }
+  ],
+  "active_examples": [
+    { "is_active": false },
+    { "is_active": true }
+  ]
+
+}
+]
