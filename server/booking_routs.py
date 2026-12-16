@@ -3,6 +3,7 @@ from data import data_handling
 from models.models import Booking
 
 router = APIRouter()
+
 @router.post('/bookings',status_code=status.HTTP_201_CREATED)
 def insert_booking(booking:Booking):
     try:
