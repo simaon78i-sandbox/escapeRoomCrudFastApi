@@ -31,7 +31,7 @@
 ---
 ## FastApi
 ---
-### Project Routs:
+### Project Room Routs:
 ---
 
 * *POST / GET — /room*
@@ -41,6 +41,25 @@
 * *GET / PUT / DELETE — /teams/{team_id}* 
 * *POST / GET — /rooms/{room_id}/puzzles*
 * *PUT / DELETE — /puzzles/{puzzle_id}*
+---
+
+### Project Booking Routs:
+
+---
+* *POST — /bookings*
+* *GET — /bookings*
+* *GET — /bookings/{id}*
+* *PATCH — /bookings/{id}/cancel*
+---
+
+### Project Game Routs:
+
+---
+* *POST — /bookings/{booking_id}/startTransaction*
+* *POST — /games/{game_id}/puzzles/{puzzle_id}/answer*
+* *POST — /games/{game_id}/puzzles/{puzzle_id}/hint*
+* *POST — /games/{game_id}/finish*
+* *GET — /leaderboard*
 ---
 
 ## Run The Project With:
