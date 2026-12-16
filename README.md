@@ -52,6 +52,7 @@ cd escapeRoomCrudFastApi
 
 ./runscript.ps1
 ```
+### Watch for all the commands in [Run Script File](https://github.com/simaon78i-sandbox/escapeRoomCrudFastApi/blob/master/runscript.ps1)
 ---
 ## Authos: Shimon Ifrach. This project is under MIT LICENCE
 

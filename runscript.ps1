@@ -37,10 +37,11 @@ write-host "Runing MYSQL in Docker container..."
 write-host "==================================="
 
 docker run -d --name escape_room -p 3306:3306 -v escape_room_mysql:/var/lib/mysql -e MYSQL_ALLOW_EMPTY_PASSWORD=yes -e MYSQL_DATABASE=escape_room_db. mysql:8.4
+docker start escape_room
 
 write-host "OK😁☑️"
 
-sleep seconds -5
+sleep -seconds 5
 
 
 write-host "==================================="

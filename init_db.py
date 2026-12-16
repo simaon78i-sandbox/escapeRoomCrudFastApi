@@ -1,8 +1,5 @@
 from mysql.connector.abstracts import MySQLCursorAbstract
-from mysql.connector.abstracts import MySQLConnectionAbstract
-from typing import Any
 from mysql.connector import connect
-
 
 def create_tabels():
     connection= connect(
@@ -25,9 +22,6 @@ def create_tabels():
     finally:
         cursor.close()
         connection.close()
-
-    
-    
     
 def create_rooms(cursor:MySQLCursorAbstract):
     sql_quary = """
@@ -37,7 +31,7 @@ def create_rooms(cursor:MySQLCursorAbstract):
         difficulty enum('EASY','MEDIUM','HARD') not null,
         duration_minutes int not null,
         max_players int not null,
-        is_active bool not null);"""
+        is_active bool not null default true);"""
     try:
         cursor.execute(sql_quary)
     except Exception as e:
@@ -62,11 +56,14 @@ def create_puzzles(cursor:MySQLCursorAbstract):
     sql_quary = """
     create table if not exists puzzles(
         id int primary key auto_increment,
-        room_id int not null,
+        room_id int,
         question varchar(255) not null,
         puzzle_type enum('TEXT','NUMBER') not null,
-        hint varchar(255) not null);"""
+        hint varchar(255) not null,
+        FOREIGN KEY (room_id) REFERENCES rooms(id)
+        );"""
     try:
+        
         cursor.execute(sql_quary)
     except Exception as e:
         raise Exception(f"Error creating table puzzles:{e}")
@@ -77,10 +74,13 @@ def create_bookings(cursor:MySQLCursorAbstract):
     sql_quary = """
     create table if not exists bookings(
         id int primary key auto_increment,
-        room_id int not null,
-        team_id int not null,
-        start_time timestamp,
-        status enum('OPEN','IN_PROGRESS','CANCELLED','COMPLETED'));"""
+        room_id int,
+        team_id int,
+        start_time timestamp not null,
+        status enum('OPEN','IN_PROGRESS','CANCELLED','COMPLETED') default 'OPEN',
+        foreign key (team_id) references teams(id),
+        foreign key (room_id) references rooms(id)
+        );"""
     try:
         cursor.execute(sql_quary)
     except Exception as e:
@@ -92,8 +92,8 @@ def create_games(cursor:MySQLCursorAbstract):
     sql_quary = """
     create table if not exists games(
         id int primary key auto_increment,
-        status enum('IN_PROGRESS','CANCELLED','FINISHED'),
-        time_used timestamp,
+        status enum('IN_PROGRESS','CANCELLED','FINISHED') default 'IN_PROGRESS',
+        time_used timestamp not null,
         hints_used int not null,
         mistakes int not null,
         solved_count int not null,
@@ -109,10 +109,13 @@ def create_game_puzzles(cursor:MySQLCursorAbstract):
     sql_quary = """
     create table if not exists game_puzzles(
         id int primary key auto_increment,
-        game_id int not null,
-        puzzle_id int not null,
+        game_id int,
+        puzzle_id int,
         is_solved bool not null,
-        hint_used int not null);"""
+        hint_used int not null,
+        foreign key (puzzle_id) references puzzles(id),
+        foreign key (game_id) references games(id)
+        );"""
     try:
         cursor.execute(sql_quary)
     except Exception as e:
